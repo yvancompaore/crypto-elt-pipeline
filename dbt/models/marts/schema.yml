@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: daily_candlesticks
+    description: "Daily OHLC candlestick data per cryptocurrency"
+    columns:
+      - name: date_day
+        description: "Calendar day (UTC)"
+        tests:
+          - not_null
+      - name: coin_id
+        description: "Cryptocurrency identifier"
+        tests:
+          - not_null
+      - name: open_price
+        description: "First price of the day"
+        tests:
+          - not_null
+      - name: high_price
+        description: "Highest price of the day"
+        tests:
+          - not_null
+      - name: low_price
+        description: "Lowest price of the day"
+        tests:
+          - not_null
+      - name: close_price
+        description: "Last price of the day"
+        tests:
+          - not_null
+      - name: data_points
+        description: "Number of hourly price points used"
+        tests:
+          - not_null

@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Raw data extracted from CoinGecko API"
+    tables:
+      - name: coin_market_chart
+        description: "Hourly price, market cap and volume data per cryptocurrency"
+        columns:
+          - name: timestamp_ms
+            description: "Unix timestamp in milliseconds"
+          - name: price
+            description: "Price in target currency (e.g. USD)"
+          - name: market_cap
+            description: "Market capitalization in target currency"
+          - name: total_volume
+            description: "Total trading volume in target currency"
+          - name: coin_id
+            description: "CoinGecko coin identifier (e.g. bitcoin)"
+          - name: vs_currency
+            description: "Target currency (e.g. usd)"
+          - name: extracted_at
+            description: "Timestamp when the data was extracted"

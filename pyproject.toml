@@ -1,0 +1,31 @@
+[project]
+name = "crypto-elt-pipeline"
+version = "0.1.0"
+description = "ELT pipeline for cryptocurrency data using DuckDB, dbt and Prefect"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31.0",
+    "duckdb>=1.0.0",
+    "dbt-duckdb>=1.8.0",
+    "prefect>=3.0.0",
+    "pandas>=2.0.0",
+    "plotly>=5.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pipeline"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.5.0",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"

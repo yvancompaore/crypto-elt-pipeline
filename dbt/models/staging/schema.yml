@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_crypto_prices
+    description: "Cleaned hourly price data from CoinGecko"
+    columns:
+      - name: price_timestamp
+        description: "UTC timestamp of the price point"
+        tests:
+          - not_null
+      - name: price
+        description: "Asset price in target currency"
+        tests:
+          - not_null
+      - name: coin_id
+        description: "Cryptocurrency identifier"
+        tests:
+          - not_null
+      - name: vs_currency
+        description: "Target currency"
+        tests:
+          - not_null
